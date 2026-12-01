@@ -55,6 +55,7 @@ def main():
 
     keep = set(args.classes) if args.classes else None
     tracker = HandTracker(static_image_mode=True, min_detection_confidence=0.5)
+    # Counters distinguish successful exports, missed hands, and missing image files.
     saved, missed, no_image = Counter(), Counter(), 0
 
     json_files = sorted(f for f in os.listdir(args.annotations) if f.endswith(".json"))

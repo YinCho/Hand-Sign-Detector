@@ -21,6 +21,7 @@ NUM_LANDMARKS = 21
 NUM_FEATURES = NUM_LANDMARKS * 2  # 42
 
 # ---- Dataset CSV format (shared by collect_data.py and extract_hagrid.py) ----
+# Feature columns feed the model; raw pixel columns remain available for debugging and analysis.
 FEATURE_COLS = [f"f{i}" for i in range(NUM_FEATURES)]
 RAW_COLS = [f"p{axis}{i}" for i in range(NUM_LANDMARKS) for axis in ("x", "y")]
 HEADER = ["label", "timestamp", "source"] + FEATURE_COLS + RAW_COLS

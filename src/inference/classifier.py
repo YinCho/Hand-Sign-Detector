@@ -65,6 +65,7 @@ class GestureModel:
     def __init__(self, path):
         d = np.load(path, allow_pickle=False)
         meta = json.loads(d["meta"].item())
+        # A matching feature version prevents coordinates from silently being interpreted incorrectly.
         if meta["feature_version"] != FEATURE_VERSION:
             raise ValueError(
                 f"Model was trained on features '{meta['feature_version']}', but this code "

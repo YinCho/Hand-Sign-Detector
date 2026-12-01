@@ -24,6 +24,7 @@ from src.inference.hand_landmarks import FEATURE_COLS, mirror_features  # noqa: 
 from src.inference.pipeline import DEFAULT_MODEL_PATH  # noqa: E402
 
 df = pd.concat([pd.read_csv(p) for p in sys.argv[1:]], ignore_index=True)
+# Show source balance so missing or overrepresented gestures are visible before training.
 print(df["label"].value_counts(), "\n")
 
 # Each row supplies 42 normalized coordinates. Exclude timestamps, source names and pixel columns.

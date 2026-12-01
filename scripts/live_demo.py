@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--hold", type=int, default=HOLD_FRAMES)
     args = ap.parse_args()
 
+    # Command-line options let the pipeline run against alternate models or cameras.
     # Keep one pipeline across frames so the tracker and gesture streak keep their state.
     pipeline = GesturePipeline(args.model, args.threshold, args.hold)
     print(f"Using {pipeline.model_name}: classes {pipeline.model.classes}")

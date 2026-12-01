@@ -35,6 +35,7 @@ def load_rows(path):
     if not os.path.exists(path):
         return []
     with open(path, newline="") as f:
+        # The first CSV row contains column names, not a landmark sample.
         return list(csv.reader(f))[1:]  # skip header
 
 

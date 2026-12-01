@@ -1,1 +1,1 @@
-"""Live hand tracking, feature normalization and gesture classification."""
+"""Inference helpers for landmark tracking, cropping, and gesture classification."""

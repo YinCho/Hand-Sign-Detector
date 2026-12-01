@@ -16,6 +16,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     data = pd.read_csv(args.csv)
     model = GestureModel(args.model)
+    # Reject unknown labels early so the accuracy report cannot hide mismatched checkpoints.
     if data.empty or not data["label"].isin(model.classes).all():
         parser.error("The CSV must contain samples labelled with this model's classes.")
     # predict returns (label, confidence). Compare the label with the key recorded for each frame.

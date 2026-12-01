@@ -27,6 +27,7 @@ class FingerCountPlaceholder:
     """Stand-in until the trained model exists: counts extended fingers.
     Same interface as classifier.GestureModel."""
 
+    # This fallback also supplies a model name and class list in the live demo.
     classes = ["fist", "palm", "no_gesture"]
     _FINGERS = [(8, 6), (12, 10), (16, 14), (20, 18)]  # (tip, middle joint)
 
