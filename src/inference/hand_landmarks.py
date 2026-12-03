@@ -1,7 +1,7 @@
 """
 Shared hand-landmark code for RoboPet hand signs.
 
-Used by BOTH the training side (scripts/extract_hagrid.py, scripts/train*.py)
+Used by BOTH the training side (scripts/collect_data.py, scripts/train.py)
 and the live side (scripts/live_demo.py, later the Jetson). The classifier
 only works if training data and live data go through the EXACT same steps.
 If you change normalize() or the CSV format, bump FEATURE_VERSION and tell
@@ -20,7 +20,7 @@ FEATURE_VERSION = "v1-xy-pixels-wrist-maxdist"
 NUM_LANDMARKS = 21
 NUM_FEATURES = NUM_LANDMARKS * 2  # 42
 
-# ---- Dataset CSV format (shared by collect_data.py and extract_hagrid.py) ----
+# ---- Dataset CSV format (used by the webcam recorder) ----
 # Feature columns feed the model; raw pixel columns remain available for debugging and analysis.
 FEATURE_COLS = [f"f{i}" for i in range(NUM_FEATURES)]
 RAW_COLS = [f"p{axis}{i}" for i in range(NUM_LANDMARKS) for axis in ("x", "y")]
@@ -31,7 +31,7 @@ class HandTracker:
     """Wraps MediaPipe Hands.
 
     static_image_mode=False: for video (faster, tracks between frames).
-    static_image_mode=True:  for unrelated photos, e.g. the HaGRID dataset.
+    static_image_mode=True:  for individual photos.
     """
 
     def __init__(self, static_image_mode=False, min_detection_confidence=0.6):
@@ -46,7 +46,7 @@ class HandTracker:
         """Return a (21, 2) array of PIXEL coordinates, or None if no hand.
 
         Pixels (not MediaPipe's 0..1) so the hand's shape isn't stretched by
-        the image's aspect ratio: HaGRID photos and the car camera have
+        the image's aspect ratio: the laptop webcam and the car camera have
         different shapes, and pixels make them comparable.
         """
         # OpenCV supplies BGR channels. MediaPipe expects the same pixels in RGB order.

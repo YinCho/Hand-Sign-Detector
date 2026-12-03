@@ -4,7 +4,7 @@ The live pipeline relies on two conventions:
   1. train on the f0..f41 columns (made by hand_landmarks.normalize)
   2. finish with export_mlp(...) so the Jetson can run it without sklearn
 
-    python scripts/train.py features/landmarks/hagrid_landmarks.csv [more.csv ...]
+    python scripts/train.py data/laptop/jerry_session1.csv [more.csv ...]
 """
 import os
 import sys

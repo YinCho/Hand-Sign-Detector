@@ -83,7 +83,6 @@ To retrain from the earlier sessions, run the following from the project root. T
 | `src/inference/hand_landmarks.py` | Tracks 21 hand landmarks and converts them into the same 42 features used during recording and live prediction. Also defines the CSV columns and draws the landmarks for the preview. |
 | `src/inference/classifier.py` | Exports the trained MLP and scaler, then loads those arrays to predict a gesture and confidence using NumPy. |
 | `src/inference/pipeline.py` | Processes one camera frame at a time. Returns the raw prediction for debugging and the filtered command for the controller. Includes a finger-count fallback for testing without a checkpoint. |
-| `src/inference/hand_crop.py` | Makes a square, padded crop around an annotated hand for HaGRID extraction. |
 | `src/__init__.py`, `src/inference/__init__.py` | Mark the source and inference directories as Python packages. |
 
 ### Scripts
@@ -93,7 +92,6 @@ To retrain from the earlier sessions, run the following from the project root. T
 | `scripts/hand_demo.py` | Check whether MediaPipe can see the hand. The preview shows landmarks and frame rate. |
 | `scripts/live_demo.py` | Try the full detector on a webcam and compare the current prediction with the command that passes the hold filter. |
 | `scripts/collect_data.py` | Record labelled bursts of webcam landmarks to a CSV. Undo the last burst if a pose was labelled incorrectly. |
-| `scripts/extract_hagrid.py` | Prepare optional HaGRID training data by cropping annotated hands and writing detected landmarks in the webcam recorder’s CSV format. |
 | `scripts/train.py` | Train on one or more session CSVs, augment the samples by mirroring, fit the scaler and MLP, and export the checkpoint. |
 | `scripts/evaluate.py` | Score a checkpoint on a labelled session. Prints frame accuracy and a confusion matrix showing which gestures were mixed up. |
 
@@ -102,7 +100,7 @@ To retrain from the earlier sessions, run the following from the project root. T
 | File | Role |
 |---|---|
 | `checkpoints/gesture_model.npz` | Saved model used by the live demo. Bundles the weights, scaler and gesture labels. |
-| `tests/test_pipeline.py` | Runs camera-free checks for feature geometry, CSV recording and undo, cropping, HaGRID extraction, model export and command filtering. |
+| `tests/test_pipeline.py` | Runs camera-free checks for feature geometry, CSV recording and undo, model export and command filtering. |
 | `requirements-train.txt` | Pins the laptop dependencies for data collection, training and the webcam demo. |
 | `requirements-jetson.txt` | Documents the Jetson runtime environment. Use it as a reference when checking the board’s installed packages. |
 | `.gitignore` | Keeps local files such as recorded session data out of version control. |

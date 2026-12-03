@@ -1,6 +1,5 @@
 """
-Gesture data collector: records hand landmarks + a label into a CSV in the
-same format as the HaGRID data, so both can be used for training.
+Record labelled hand landmarks from the camera to a training CSV.
 
     python scripts/collect_data.py
     python scripts/collect_data.py --out data/oncar/gestures.csv --source jetson_cam

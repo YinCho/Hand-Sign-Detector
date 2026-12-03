@@ -1,6 +1,5 @@
 """
-Checks for the hand-sign pipeline using synthetic data (no camera, no
-HaGRID download needed). Run from the repo root:
+Checks for the hand-sign pipeline using synthetic data. Run from the repo root:
 
     python tests/test_pipeline.py
 """
@@ -8,7 +7,6 @@ import csv
 import json
 import os
 import shutil
-import subprocess
 import sys
 import tempfile
 import warnings
@@ -17,13 +15,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
 import collect_data as cd  # noqa: E402
 from src.inference import classifier as clf_mod  # noqa: E402
 from src.inference import hand_landmarks as hl  # noqa: E402
-from src.inference.hand_crop import square_crop  # noqa: E402
 from src.inference.pipeline import CommandSmoother, FingerCountPlaceholder  # noqa: E402
 
 rng = np.random.default_rng(0)
@@ -65,33 +61,6 @@ def test_csv_rows_and_undo(tmp):
     cd.write_all(p, rows)
     assert cd.counts(cd.load_rows(p))["point"] == 0
     with open(p) as fh:
-        assert next(csv.reader(fh)) == hl.HEADER
-
-
-def test_square_crop():
-    img = np.zeros((1080, 1920, 3), np.uint8)
-    c = square_crop(img, [0.5, 0.5, 0.05, 0.1], pad=0.5)
-    assert abs(c.shape[0] - c.shape[1]) <= 1 and abs(c.shape[0] - 162) <= 1, c.shape
-    assert square_crop(img, [0.98, 0.0, 0.05, 0.05]).size > 0, "clipped at edge, still valid"
-    assert square_crop(img, [0.5, 0.5, 0.0001, 0.0001]) is None
-
-
-def test_extract_hagrid_runs(tmp):
-    ann_dir, img_dir = os.path.join(tmp, "ann"), os.path.join(tmp, "img")
-    os.makedirs(ann_dir)
-    os.makedirs(os.path.join(img_dir, "palm"))
-    cv2.imwrite(os.path.join(img_dir, "palm", "id1.jpg"), np.full((480, 640, 3), 128, np.uint8))
-    with open(os.path.join(ann_dir, "palm.json"), "w") as f:
-        json.dump({"id1": {"bboxes": [[0.4, 0.4, 0.2, 0.2]], "labels": ["palm"]},
-                   "id_missing": {"bboxes": [[0.4, 0.4, 0.2, 0.2]], "labels": ["palm"]},
-                   "id_bad": {"something_else": 1}}, f)
-    out = os.path.join(tmp, "h.csv")
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "extract_hagrid.py"),
-                        "--annotations", ann_dir, "--images", img_dir, "--out", out],
-                       capture_output=True, text=True, cwd=ROOT)
-    assert r.returncode == 0, r.stderr[-2000:]
-    assert "1 annotated images were not found" in r.stdout, r.stdout
-    with open(out) as fh:
         assert next(csv.reader(fh)) == hl.HEADER
 
 
